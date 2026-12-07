@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { background: #0C0C0C; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Kanit', sans-serif; color: #D7E2EA; -webkit-font-smoothing: antialiased; }
+html[lang='he'] body { font-family: 'Heebo', 'Kanit', sans-serif; }
+html[lang='ar'] body { font-family: 'Cairo', 'Kanit', sans-serif; }
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hebrew and Arabic have no letter case and need breathing room between lines */
+html[lang='he'] .tracking-tight, html[lang='ar'] .tracking-tight,
+html[lang='he'] .tracking-wider, html[lang='ar'] .tracking-wider,
+html[lang='he'] .tracking-widest, html[lang='ar'] .tracking-widest,
+html[lang='he'] .tracking-wide, html[lang='ar'] .tracking-wide { letter-spacing: 0; }
+html[lang='ar'] .leading-none { line-height: 1.25; }
+html[lang='he'] .leading-none { line-height: 1.05; }
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
