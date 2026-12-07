@@ -1,0 +1,43 @@
+name: Fetch site images
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fetch-assets.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+      - name: Download and resize
+        run: |
+          set -e
+          mkdir -p src/assets/img && cd src/assets/img
+          FU=https://framerusercontent.com/images
+          FG=https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7
+          get() { curl -sSLf "$2" -o "/tmp/$1.src"; convert "/tmp/$1.src" -resize "$3x>" -strip -quality ${4:-78} "$1"; ls -la "$1"; }
+          get portrait.webp   $FU/wB5PbjMStROgZ0GtpM9yMcECotA.jpg 1000
+          get workspace.webp  $FU/VRQgkdWsjawSg1qpCm45HfSY1I.jpeg 700
+          get farid.webp      $FU/D55nQneg7tB1PN3afeY4TxO1V8.jpg 800
+          get beyond.webp     $FU/wBwNEM82pXIIXPUYW3dUX5BlGs.jpg 1400
+          get banner.webp     $FU/YJWxnIG8g8hHFkzZwBu1GV4kWpY.jpg 1100
+          get logo.webp       $FU/BAv6HMnpyC3xgWzEhJl493OHKmg.png 160 85
+          get video.webp      https://i.ytimg.com/vi/SZzBMDkryvU/maxresdefault.jpg 1100
+          get avatar1.webp    $FU/KfUxBweYDZUxTeqstALFEVb0N7E.jpg 160
+          get avatar2.webp    $FU/7WUUKStTg3IM5AkMsJov6rlM1I.jpg 160
+          get avatar3.webp    $FU/7wgzExH4jPeq6o658ydZPtquBg.jpg 160
+          get avatar4.webp    $FU/EHO46hzJAy4e8yBniequyXBU.jpg 160
+          get moon.webp       $FG/moon_icon.11395d36.png 440 85
+          get p59.webp        $FG/p59_1.4659672e.png 380 85
+          get lego.webp       $FG/lego_icon-1.703bb594.png 440 85
+          get group.webp      $FG/Group_134-1.2e04f3ce.png 460 85
+          du -ch *.webp | tail -1
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/img
+          git commit -m "Add site images (downloaded from ausamasalalha.framer.ai)" || exit 0
+          git push
