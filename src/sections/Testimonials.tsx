@@ -3,6 +3,9 @@ import { Play, Quote } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { CONTACT, IMG, useLang } from '../i18n';
 
+// The one-file preview build can't embed YouTube, so there the video opens on YouTube instead.
+const SINGLE = import.meta.env.MODE === 'single';
+
 export default function Testimonials() {
   const { t } = useLang();
   const [playing, setPlaying] = useState(false);
@@ -35,7 +38,15 @@ export default function Testimonials() {
 
       <FadeIn className="mx-auto mt-6 max-w-6xl">
         <div className="relative aspect-video w-full overflow-hidden rounded-[36px] sm:rounded-[50px] md:rounded-[60px] bg-black">
-          {playing ? (
+          {SINGLE ? (
+            <a href={`https://www.youtube.com/watch?v=${CONTACT.youtubeId}`} target="_blank" rel="noreferrer" className="group absolute inset-0 block h-full w-full" aria-label={t.testimonials.videoLabel}>
+              <img src={IMG.video} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-black/30" />
+              <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full px-7 py-4 text-white font-medium uppercase tracking-widest transition-transform duration-300 group-hover:scale-110" style={{ background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)', outline: '2px solid white', outlineOffset: '-3px' }}>
+                <Play className="h-5 w-5 fill-white" /> {t.testimonials.videoLabel}
+              </span>
+            </a>
+          ) : playing ? (
             <iframe
               className="absolute inset-0 h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${CONTACT.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}

@@ -18,16 +18,27 @@ export const CONTACT = {
   youtubeId: 'SZzBMDkryvU',
 };
 
-const FU = 'https://framerusercontent.com/images/';
+import portrait from './assets/img/portrait.webp';
+import workspace from './assets/img/workspace.webp';
+import farid from './assets/img/farid.webp';
+import beyond from './assets/img/beyond.webp';
+import banner from './assets/img/banner.webp';
+import logo from './assets/img/logo.webp';
+import video from './assets/img/video.webp';
+import avatar1 from './assets/img/avatar1.webp';
+import avatar2 from './assets/img/avatar2.webp';
+import avatar3 from './assets/img/avatar3.webp';
+import avatar4 from './assets/img/avatar4.webp';
+import moon from './assets/img/moon.webp';
+import p59 from './assets/img/p59.webp';
+import lego from './assets/img/lego.webp';
+import group from './assets/img/group.webp';
+
+// Images were downloaded from ausamasalalha.framer.ai (see .github/workflows/fetch-assets.yml) and are bundled with the site.
 export const IMG = {
-  portrait: FU + 'wB5PbjMStROgZ0GtpM9yMcECotA.jpg',
-  workspace: FU + 'VRQgkdWsjawSg1qpCm45HfSY1I.jpeg',
-  farid: FU + 'D55nQneg7tB1PN3afeY4TxO1V8.jpg',
-  beyond: FU + 'wBwNEM82pXIIXPUYW3dUX5BlGs.jpg',
-  banner: FU + 'YJWxnIG8g8hHFkzZwBu1GV4kWpY.jpg',
-  logo: FU + 'BAv6HMnpyC3xgWzEhJl493OHKmg.png',
-  video: 'https://i.ytimg.com/vi_webp/SZzBMDkryvU/maxresdefault.webp',
-  avatars: [FU + 'KfUxBweYDZUxTeqstALFEVb0N7E.jpg', FU + '7WUUKStTg3IM5AkMsJov6rlM1I.jpg', FU + '7wgzExH4jPeq6o658ydZPtquBg.jpg', FU + 'EHO46hzJAy4e8yBniequyXBU.jpg'],
+  portrait, workspace, farid, beyond, banner, logo, video,
+  avatars: [avatar1, avatar2, avatar3, avatar4],
+  deco: { moon, p59, lego, group },
 };
 export const MARQUEE = [IMG.farid, IMG.beyond, IMG.banner, IMG.workspace, IMG.video];
 

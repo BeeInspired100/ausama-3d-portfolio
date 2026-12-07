@@ -22,4 +22,4 @@ npm run build:single  # one self-contained HTML file in dist-single/
 
 Language: the switcher in the nav, `?lang=en|he|ar`, remembered in localStorage. Hebrew/Arabic flip to RTL and use Heebo / Cairo (Kanit has no Hebrew or Arabic).
 
-Images are loaded from framerusercontent.com (your Framer site's image CDN).
+Images live in `src/assets/img/` (downloaded from the Framer site by `.github/workflows/fetch-assets.yml`).
